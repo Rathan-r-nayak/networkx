@@ -522,7 +522,9 @@ finally:
             barrier.wait()
             try:
                 for i in range(n):
-                    assert wrappers[(start + i) % n](None) == (start + i) % n
+                    result = wrappers[(start + i) % n](None)
+                    if result != (start + i) % n:
+                        raise AssertionError(f"Expected {(start + i) % n}, got {result}")
             except Exception as e:
                 errors.append(repr(e))
 
