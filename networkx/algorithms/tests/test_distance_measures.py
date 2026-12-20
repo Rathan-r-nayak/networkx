@@ -75,8 +75,9 @@ class TestDistance:
         pytest.raises(nx.NetworkXError, nx.eccentricity, G, 1)
 
         # test against null graph
-        G = nx.Graph()
-        pytest.raises(nx.NetworkXPointlessConcept, nx.eccentricity, G)
+        with pytest.raises(nx.NetworkXPointlessConcept):
+        	G = nx.Graph()
+        	nx.eccentricity(G)
 
     def test_diameter(self):
         assert nx.diameter(self.G) == 6
