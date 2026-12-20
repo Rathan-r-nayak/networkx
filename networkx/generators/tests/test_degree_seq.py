@@ -146,9 +146,11 @@ def test_directed_havel_hakimi():
         assert sorted(dout1) == sorted(dout2)
 
     # Test non-graphical sequence
-    dout = [1000, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1]
-    din = [103, 102, 102, 102, 102, 102, 102, 102, 102, 102]
-    pytest.raises(nx.NetworkXError, nx.directed_havel_hakimi_graph, din, dout)
+    with pytest.raises(nx.NetworkXError):
+        G = nx.directed_havel_hakimi_graph(
+            [103, 102, 102, 102, 102, 102, 102, 102, 102, 102],
+            [1000, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1],
+        )
     # Test valid sequences
     dout = [1, 1, 1, 1, 1, 2, 2, 2, 3, 4]
     din = [2, 2, 2, 2, 2, 2, 2, 2, 0, 2]
