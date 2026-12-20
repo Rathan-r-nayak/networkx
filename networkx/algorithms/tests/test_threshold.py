@@ -62,7 +62,8 @@ class TestGeneratorThreshold:
     def test_make_compact(self):
         assert nxt.make_compact(["d", "d", "d", "i", "d", "d"]) == [3, 1, 2]
         assert nxt.make_compact([3, 1, 2]) == [3, 1, 2]
-        pytest.raises(TypeError, nxt.make_compact, [3.0, 1.0, 2.0])
+        with pytest.raises(TypeError):
+            nxt.make_compact([3.0, 1.0, 2.0])
 
     def test_uncompact(self):
         assert nxt.uncompact([3, 1, 2]) == ["d", "d", "d", "i", "d", "d"]
