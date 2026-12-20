@@ -159,10 +159,12 @@ def test_directed_havel_hakimi():
     assert sorted(din) == sorted(din2)
     # Test unequal sums
     din = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-    pytest.raises(nx.NetworkXError, nx.directed_havel_hakimi_graph, din, dout)
+    with pytest.raises(nx.NetworkXError):
+        nx.directed_havel_hakimi_graph(din, dout)
     # Test for negative values
     din = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, -2]
-    pytest.raises(nx.NetworkXError, nx.directed_havel_hakimi_graph, din, dout)
+    with pytest.raises(nx.NetworkXError):
+        nx.directed_havel_hakimi_graph(din, dout)
 
 
 @pytest.mark.parametrize(
