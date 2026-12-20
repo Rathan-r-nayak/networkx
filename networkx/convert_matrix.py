@@ -27,6 +27,7 @@ nx_agraph, nx_pydot
 
 import itertools
 from collections import defaultdict
+import math
 
 import networkx as nx
 
@@ -1285,7 +1286,7 @@ def from_numpy_array(
     # to the nonedge sentinel. These coordinates become edges in the graph. (convert to int from np.int64)
     if python_type == "void":
         edges = ((int(e[0]), int(e[1])) for e in zip(*A.nonzero()))
-    elif nonedge != nonedge:  # to check if nonedge is nan
+    elif math.isnan(nonedge):  # to check if nonedge is nan
         edges = ((int(e[0]), int(e[1])) for e in zip(*(A == A).nonzero()))
     else:
         edges = ((int(e[0]), int(e[1])) for e in zip(*(A != nonedge).nonzero()))
