@@ -255,19 +255,23 @@ class TestFloyd:
         pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
 
         G = nx.DiGraph([(1, 1, {"weight": -1})])
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+            floyd_fn(G)
 
         G = nx.MultiDiGraph([(1, 1, {"weight": -1})])
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+            floyd_fn(G)
 
         G = nx.Graph()
         G.add_edge(0, 1, weight=-1)
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+            floyd_fn(G)
 
         G = nx.cycle_graph(5, create_using=nx.DiGraph())
         nx.add_cycle(G, [3, 5, 6, 7, 8, 9])
         G.add_edge(1, 2, weight=-30)
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+            floyd_fn(G)
 
     def test_zero_cycle(self, floyd_fn):
         G = nx.cycle_graph(5, create_using=nx.DiGraph())
