@@ -276,7 +276,8 @@ class TestFloyd:
 
         G.add_edge(2, 3, weight=-4.0001)
         # check that negative cycle does raise
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+        	floyd_fn(G)
 
 
 @pytest.mark.parametrize("seed", list(range(10)))
