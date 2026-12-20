@@ -123,4 +123,5 @@ def test_zero_cycle():
 
     G.add_edge(2, 3, weight=-4.0001)
     # check that negative cycle does raise
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
