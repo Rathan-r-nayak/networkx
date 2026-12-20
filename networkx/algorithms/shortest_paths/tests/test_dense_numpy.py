@@ -101,7 +101,8 @@ def test_negative_cycle():
     pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
 
     G = nx.DiGraph([(1, 1, {"weight": -1})])
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.MultiDiGraph([(1, 1, {"weight": -1})])
     pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
