@@ -616,7 +616,8 @@ class TestCentroid:
         # ...but not with the weight argument
         for u, v, data in K_5.edges.data():
             data["weight"] = 1
-        pytest.raises(ValueError, nx.centroid, K_5, sp=sp, weight="weight")
+        with pytest.raises(ValueError):
+            nx.centroid(K_5, sp=sp, weight="weight")
 
         # ...and a corrupted sp can make it seem like K_5 is disconnected
         del sp[0][1]
