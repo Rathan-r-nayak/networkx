@@ -1286,7 +1286,7 @@ def from_numpy_array(
     if python_type == "void":
         edges = ((int(e[0]), int(e[1])) for e in zip(*A.nonzero()))
     elif nonedge != nonedge:  # to check if nonedge is nan
-        edges = ((int(e[0]), int(e[1])) for e in zip(*(A == A).nonzero()))
+        edges = ((int(e[0]), int(e[1])) for e in zip(*(A.dtype.type(A)).nonzero()))
     else:
         edges = ((int(e[0]), int(e[1])) for e in zip(*(A != nonedge).nonzero()))
     # Handle numpy constructed data type
