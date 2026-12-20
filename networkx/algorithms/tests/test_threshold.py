@@ -81,7 +81,8 @@ class TestGeneratorThreshold:
             0.75,
             0.75,
         ]
-        pytest.raises(TypeError, nxt.creation_sequence_to_weights, [3.0, 1.0, 2.0])
+        with pytest.raises(TypeError):
+            nxt.creation_sequence_to_weights([3.0, 1.0, 2.0])
 
     def test_weights_to_creation_sequence(self):
         deg = [3, 2, 2, 1]
