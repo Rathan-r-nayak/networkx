@@ -260,11 +260,7 @@ class TestGeneratorThreshold:
     def test_create_using(self):
         cs = "ddiiddid"
         G = nxt.threshold_graph(cs)
-        pytest.raises(
-            nx.NetworkXError,
-            nxt.threshold_graph,
-            cs,
-            create_using=nx.DiGraph(),
-        )
+        with pytest.raises(nx.NetworkXError):
+            nxt.threshold_graph(cs, create_using=nx.DiGraph())
         MG = nxt.threshold_graph(cs, create_using=nx.MultiGraph())
         assert sorted(MG.edges()) == sorted(G.edges())
