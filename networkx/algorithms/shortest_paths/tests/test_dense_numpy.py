@@ -113,7 +113,8 @@ def test_negative_cycle():
     G = nx.cycle_graph(5, create_using=nx.DiGraph())
     nx.add_cycle(G, [3, 5, 6, 7, 8, 9])
     G.add_edge(1, 2, weight=-30)
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
 
 def test_zero_cycle():
