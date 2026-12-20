@@ -620,7 +620,8 @@ class TestCentroid:
 
         # ...and a corrupted sp can make it seem like K_5 is disconnected
         del sp[0][1]
-        pytest.raises(nx.NetworkXNoPath, nx.centroid, K_5, sp=sp)
+        with pytest.raises(nx.NetworkXNoPath):
+            nx.centroid(K_5, sp=sp)
 
     def test_trees(self):
         """The centroid of a tree is a single vertex or an edge.
