@@ -91,24 +91,30 @@ def test_nodelist():
 def test_negative_cycle():
     G = nx.cycle_graph(5, create_using=nx.DiGraph())
     G.add_edge(1, 2, weight=-7)
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.cycle_graph(5)  # undirected Graph
     G.add_edge(1, 2, weight=-3)
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G.add_edge(1, 2, weight=-7)
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.DiGraph([(1, 1, {"weight": -1})])
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.MultiDiGraph([(1, 1, {"weight": -1})])
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.Graph()
     G.add_edge(0, 1, weight=-1)
-    pytest.raises(nx.NetworkXUnbounded, nx.floyd_warshall_numpy, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.floyd_warshall_numpy(G)
 
     G = nx.cycle_graph(5, create_using=nx.DiGraph())
     nx.add_cycle(G, [3, 5, 6, 7, 8, 9])
