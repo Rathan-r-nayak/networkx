@@ -321,7 +321,8 @@ org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/\
 </gexf>
 """
         fh = io.BytesIO(s.encode("UTF-8"))
-        pytest.raises(nx.NetworkXError, nx.read_gexf, fh)
+        with pytest.raises(nx.NetworkXError):
+            nx.read_gexf(fh)
 
     def test_relabel(self):
         s = """<?xml version="1.0" encoding="UTF-8"?>
