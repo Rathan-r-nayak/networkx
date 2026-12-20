@@ -39,7 +39,8 @@ def test_random_weighted_sample():
     s = nx.utils.random_weighted_sample(mapping, 2, seed=1)
     s = nx.utils.random_weighted_sample(mapping, 2)
     assert sorted(s) == sorted(mapping.keys())
-    pytest.raises(ValueError, nx.utils.random_weighted_sample, mapping, 3)
+    with pytest.raises(ValueError):
+        nx.utils.random_weighted_sample(mapping, 3)
 
 
 def test_random_weighted_choice():
