@@ -43,11 +43,5 @@ def test_spectral_graph_forge():
     assert is_isomorphic(G, H)
 
     # invalid transformation mode, checking the error raising
-    pytest.raises(
-        nx.NetworkXError,
-        spectral_graph_forge,
-        G,
-        0.1,
-        transformation="unknown",
-        seed=seed,
-    )
+    with pytest.raises(nx.NetworkXError):
+        spectral_graph_forge(G, 0.1, transformation="unknown", seed=seed)
