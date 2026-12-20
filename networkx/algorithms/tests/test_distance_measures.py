@@ -602,7 +602,8 @@ class TestCentroid:
         return g.subgraph(b)
 
     def test_must_be_connected(self):
-        pytest.raises(nx.NetworkXNoPath, nx.centroid, nx.empty_graph(5))
+        with pytest.raises(nx.NetworkXNoPath):
+            nx.centroid(nx.empty_graph(5))
 
     def test_barycenter_alias(self):
         assert nx.barycenter is nx.centroid
