@@ -14,4 +14,4 @@ class ISMAGSMonomorphism:
 
     def time_edge_in_path(self, n, directed):
         matcher = nx.isomorphism.ISMAGS(self.graph, self.subgraph)
-        sum(1 for _ in matcher.monomorphisms_iter(symmetry=False))
+        sum(1 for _ in matcher.monomorphisms_iter(symmetry=False))  # intentionally used
