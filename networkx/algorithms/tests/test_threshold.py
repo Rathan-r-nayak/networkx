@@ -70,7 +70,8 @@ class TestGeneratorThreshold:
         assert nxt.uncompact(
             nxt.uncompact([(1, "d"), (2, "d"), (3, "i"), (0, "d")])
         ) == nxt.uncompact([(1, "d"), (2, "d"), (3, "i"), (0, "d")])
-        pytest.raises(TypeError, nxt.uncompact, [3.0, 1.0, 2.0])
+        with pytest.raises(TypeError):
+            nxt.uncompact([3.0, 1.0, 2.0])
 
     def test_creation_sequence_to_weights(self):
         assert nxt.creation_sequence_to_weights([3, 1, 2]) == [
