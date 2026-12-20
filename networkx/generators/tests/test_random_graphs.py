@@ -160,9 +160,12 @@ class TestGeneratorsRandom:
         G = nx.random_lobster_graph(10, 0.1, 0.5, seed)
         assert max(G.degree(n) for n in G.nodes()) > 3
         assert is_lobster(G)
-        pytest.raises(nx.NetworkXError, nx.random_lobster_graph, 10, 0.1, 1, seed)
-        pytest.raises(nx.NetworkXError, nx.random_lobster_graph, 10, 1, 1, seed)
-        pytest.raises(nx.NetworkXError, nx.random_lobster_graph, 10, 1, 0.5, seed)
+        with pytest.raises(nx.NetworkXError):
+            nx.random_lobster_graph(10, 0.1, 1, seed)
+        with pytest.raises(nx.NetworkXError):
+            nx.random_lobster_graph(10, 1, 1, seed)
+        with pytest.raises(nx.NetworkXError):
+            nx.random_lobster_graph(10, 1, 0.5, seed)
 
         # docstring says this should be a caterpillar
         G = nx.random_lobster_graph(10, 0.1, 0.0, seed)
