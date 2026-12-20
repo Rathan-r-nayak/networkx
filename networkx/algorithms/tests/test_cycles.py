@@ -819,17 +819,13 @@ class TestFindCycle:
         # when 4 is visited from the first time (so we must make sure that 4
         # is not visited from 2, and hence, we respect the edge orientation).
         G = nx.MultiDiGraph([(0, 1), (1, 2), (2, 3), (4, 2)])
-        pytest.raises(
-            nx.NetworkXNoCycle,
-            nx.find_cycle,
-            G,
-            [0, 1, 2, 3, 4],
-            orientation="original",
-        )
+        with pytest.raises(nx.NetworkXNoCycle):
+            nx.find_cycle(G, [0, 1, 2, 3, 4], orientation="original")
 
     def test_dag(self):
         G = nx.DiGraph([(0, 1), (0, 2), (1, 2)])
-        pytest.raises(nx.NetworkXNoCycle, nx.find_cycle, G, orientation="original")
+        with pytest.raises(nx.NetworkXNoCycle):
+            nx.find_cycle(G, orientation="original")
         x = list(nx.find_cycle(G, orientation="ignore"))
         assert x == [(0, 1, FORWARD), (1, 2, FORWARD), (0, 2, REVERSE)]
 
