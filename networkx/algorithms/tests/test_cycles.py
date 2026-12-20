@@ -730,7 +730,8 @@ class TestFindCycle:
 
     def test_graph_nocycle(self):
         G = nx.Graph(self.edges)
-        pytest.raises(nx.NetworkXNoCycle, nx.find_cycle, G, self.nodes)
+        with pytest.raises(nx.NetworkXNoCycle):
+            nx.find_cycle(G, self.nodes)
 
     def test_graph_cycle(self):
         G = nx.Graph(self.edges)
