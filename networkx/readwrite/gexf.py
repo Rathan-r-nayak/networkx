@@ -310,7 +310,7 @@ class GEXF:
             "SCHEMALOCATION": " ".join(
                 [
                     "http://gexf.net/1.3",
-                    "http://gexf.net/1.3/gexf.xsd",
+                    "https://gexf.net/1.3/gexf.xsd",
                 ]
             ),
             "VERSION": "1.3",
