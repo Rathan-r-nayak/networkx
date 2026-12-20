@@ -306,7 +306,7 @@ class GEXF:
         "1.3": {
             "NS_GEXF": "http://gexf.net/1.3",
             "NS_VIZ": "http://gexf.net/1.3/viz",
-            "NS_XSI": "http://w3.org/2001/XMLSchema-instance",
+            "NS_XSI": "https://w3.org/2001/XMLSchema-instance",
             "SCHEMALOCATION": " ".join(
                 [
                     "http://gexf.net/1.3",
