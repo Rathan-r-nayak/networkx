@@ -63,7 +63,6 @@ def nonisomorphic_trees(order):
     if order == 0:
         # Idiom for empty generator, i.e. list(nonisomorphic_trees(0)) == []
         return
-        yield
     if order == 1:
         yield nx.empty_graph(1)
         return
