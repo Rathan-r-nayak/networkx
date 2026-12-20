@@ -255,7 +255,8 @@ class TestFloyd:
         pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
 
         G = nx.DiGraph([(1, 1, {"weight": -1})])
-        pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
+        with pytest.raises(nx.NetworkXUnbounded):
+        	floyd_fn(G)
 
         G = nx.MultiDiGraph([(1, 1, {"weight": -1})])
         pytest.raises(nx.NetworkXUnbounded, floyd_fn, G)
