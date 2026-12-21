@@ -181,7 +181,8 @@ class TestDAG:
                 14: [15],
             }
         )
-        pytest.raises(nx.NetworkXUnfeasible, _consume, nx.topological_sort(DG))
+        with pytest.raises(nx.NetworkXUnfeasible):
+            _consume(nx.topological_sort(DG))
 
         assert not nx.is_directed_acyclic_graph(DG)
 
