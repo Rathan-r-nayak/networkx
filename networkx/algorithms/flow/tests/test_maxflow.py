@@ -576,7 +576,8 @@ def test_preflow_push_global_relabel_freq():
     G.add_edge(1, 2, capacity=1)
     R = preflow_push(G, 1, 2, global_relabel_freq=None)
     assert R.graph["flow_value"] == 1
-    pytest.raises(nx.NetworkXError, preflow_push, G, 1, 2, global_relabel_freq=-1)
+    with pytest.raises(nx.NetworkXError):
+    	preflow_push(G, 1, 2, global_relabel_freq=-1)
 
 
 def test_preflow_push_makes_enough_space():
