@@ -121,7 +121,8 @@ class TestGeneratorThreshold:
         assert nxt.shortest_path([3, 1, 2], 1, 2) == [1, 2]
         pytest.raises(TypeError, nxt.shortest_path, [3.0, 1.0, 2.0], 1, 2)
         pytest.raises(ValueError, nxt.shortest_path, [3, 1, 2], "a", 2)
-        pytest.raises(ValueError, nxt.shortest_path, [3, 1, 2], 1, "b")
+        with pytest.raises(ValueError):
+            nxt.shortest_path([3, 1, 2], 1, "b")
         assert nxt.shortest_path([3, 1, 2], 1, 1) == [1]
 
     def test_shortest_path_length(self):
