@@ -158,15 +158,18 @@ class TestGeneratorThreshold:
             "d",
             "d",
         ]
-        pytest.raises(ValueError, nxt.random_threshold_sequence, 10, 1.5)
+        with pytest.raises(ValueError):
+            nxt.random_threshold_sequence(10, 1.5)
 
     def test_right_d_threshold_sequence(self):
         assert nxt.right_d_threshold_sequence(3, 2) == ["d", "i", "d"]
-        pytest.raises(ValueError, nxt.right_d_threshold_sequence, 2, 3)
+        with pytest.raises(ValueError):
+            nxt.right_d_threshold_sequence(2, 3)
 
     def test_left_d_threshold_sequence(self):
         assert nxt.left_d_threshold_sequence(3, 2) == ["d", "i", "d"]
-        pytest.raises(ValueError, nxt.left_d_threshold_sequence, 2, 3)
+        with pytest.raises(ValueError):
+            nxt.left_d_threshold_sequence(2, 3)
 
     def test_weights_thresholds(self):
         wseq = [3, 4, 3, 3, 5, 6, 5, 4, 5, 6]
