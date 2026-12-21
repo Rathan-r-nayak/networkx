@@ -286,7 +286,7 @@ class GEXF:
             "SCHEMALOCATION": " ".join(
                 [
                     "http://www.gexf.net/1.1draft",
-                    "http://www.gexf.net/1.1draft/gexf.xsd",
+                    "https://www.gexf.net/1.1draft/gexf.xsd",
                 ]
             ),
             "VERSION": "1.1",
