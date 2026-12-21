@@ -155,7 +155,8 @@ def test_missing_edge_attr():
     """
     G = nx.Graph()
     G.add_edges_from([(1, 2, {"edge_attr1": "a"}), (1, 3, {})])
-    pytest.raises(KeyError, nx.weisfeiler_lehman_graph_hash, G, edge_attr="edge_attr1")
+    with pytest.raises(KeyError):
+    	nx.weisfeiler_lehman_graph_hash(G, edge_attr="edge_attr1")
 
 
 def test_isomorphic_node_attr():
