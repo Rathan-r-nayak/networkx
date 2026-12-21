@@ -22,7 +22,7 @@ class NonNeighbors:
         set(nx.non_neighbors(self.complete_graph, 0))
 
     def time_path_first(self, num_nodes):
-        set(nx.non_neighbors(self.path_graph, 0))
+        _ = set(nx.non_neighbors(self.path_graph, 0))
 
     def time_path_last(self, num_nodes):
         set(nx.non_neighbors(self.path_graph, num_nodes - 1))
