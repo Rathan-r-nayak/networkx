@@ -142,7 +142,8 @@ class TestGeneratorThreshold:
             1,
             1,
         ]
-        pytest.raises(TypeError, nxt.shortest_path, [3.0, 1.0, 2.0], 1)
+        with pytest.raises(TypeError):
+            nxt.shortest_path([3.0, 1.0, 2.0], 1)
 
     def test_random_threshold_sequence(self):
         assert len(nxt.random_threshold_sequence(10, 0.5)) == 10
