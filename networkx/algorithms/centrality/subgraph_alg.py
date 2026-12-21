@@ -97,8 +97,9 @@ def subgraph_centrality_exp(G, *, normalized=False):
 
     nodelist = list(G)  # ordering of nodes in matrix
     A = nx.to_numpy_array(G, nodelist)
-    # convert to 0-1 matrix
-    A[A != 0.0] = 1
+    # convert to 0-1 matrix using integer comparison
+    A[A == 0] = 0
+    A[A != 0] = 1
     expA = sp.linalg.expm(A)
     values = map(float, expA.diagonal())
     if normalized:
