@@ -140,7 +140,9 @@ def communicability_exp(G):
     nodelist = list(G)  # ordering of nodes in matrix
     A = nx.to_numpy_array(G, nodelist)
     # convert to 0-1 matrix
-    A[A != 0.0] = 1
+    tol = np.finfo(A.dtype).tiny * 16  # use a tolerance for float comparison
+    mask = np.abs(A) > tol
+    A[mask] = 1
     # communicability matrix
     expA = sp.linalg.expm(A)
     mapping = dict(zip(nodelist, range(len(nodelist))))
