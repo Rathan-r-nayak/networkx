@@ -117,7 +117,8 @@ class TestColoring:
     def test_num_colors(self):
         G = nx.Graph()
         G.add_edges_from([(0, 1), (0, 2), (0, 3)])
-        pytest.raises(nx.NetworkXAlgorithmError, nx.coloring.equitable_color, G, 2)
+        with pytest.raises(nx.NetworkXAlgorithmError):
+            nx.coloring.equitable_color(G, 2)
 
     def test_equitable_color(self):
         G = nx.fast_gnp_random_graph(n=10, p=0.2, seed=42)
