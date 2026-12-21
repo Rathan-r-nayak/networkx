@@ -180,8 +180,8 @@ for G, A in pairs:
         assert comp in gc
 # test degree
 for G, A in pairs:
-    node = list(G.nodes())[0]
-    nodes = list(G.nodes())[1:4]
+    node = next(iter(G.nodes()))
+    nodes = sorted(G.nodes(), key=lambda x: hash(str(x)))[1:4]
     assert G.degree(node) == A.degree(node)
     assert sum(d for n, d in G.degree()) == sum(d for n, d in A.degree())
     # AntiGraph is a ThinGraph, so all the weights are 1
