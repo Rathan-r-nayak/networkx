@@ -330,7 +330,8 @@ class TestMaxflowMinCutCommon:
         G.add_edge("c", "t")
 
         for flow_func in all_funcs:
-            pytest.raises(nx.NetworkXUnbounded, flow_func, G, "s", "t")
+            with pytest.raises(nx.NetworkXUnbounded):
+                flow_func(G, "s", "t")
 
     def test_graph_infcap_edges(self):
         # Undirected graph with infinite capacity edges
