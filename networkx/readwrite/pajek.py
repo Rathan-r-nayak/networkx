@@ -86,9 +86,9 @@ def generate_pajek(G):
         d = edgedata.copy()
         value = d.pop("weight", 1.0)  # use 1 as default edge value
         s = " ".join(map(make_qstr, (nodenumber[u], nodenumber[v], value)))
-        for k, v in d.items():
-            if isinstance(v, str) and v.strip() != "":
-                s += f" {make_qstr(k)} {make_qstr(v)}"
+        for k, val in d.items():
+            if isinstance(val, str) and val.strip() != "":
+                s += f" {make_qstr(k)} {make_qstr(val)}"
             else:
                 warnings.warn(
                     f"Edge attribute {k} is not processed. {('Empty attribute' if isinstance(v, str) else 'Non-string attribute')}."
