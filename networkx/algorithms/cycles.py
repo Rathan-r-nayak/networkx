@@ -409,8 +409,8 @@ def _johnson_cycle_search(G, path):
                         unblock_stack.update(B[u])
                         B[u].clear()
             else:
-                for w in G[v]:
-                    B[w].add(v)
+                for neighbor in G[v]:
+                    B[neighbor].add(v)
 
 
 def _bounded_cycle_search(G, path, length_bound):
