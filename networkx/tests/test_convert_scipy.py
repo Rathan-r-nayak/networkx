@@ -64,7 +64,8 @@ class TestConvertScipy:
     def test_shape(self):
         "Conversion from non-square sparse array."
         A = sp.sparse.lil_array([[1, 2, 3], [4, 5, 6]])
-        pytest.raises(nx.NetworkXError, nx.from_scipy_sparse_array, A)
+        with pytest.raises(nx.NetworkXError):
+            nx.from_scipy_sparse_array(A)
 
     def test_identity_graph_matrix(self):
         "Conversion from graph to sparse matrix to graph."
