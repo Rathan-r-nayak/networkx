@@ -272,14 +272,14 @@ class TestMultiGraph(BaseMultiGraphTester, _TestGraph):
     @pytest.mark.parametrize("dod", raise_cases)
     def test_non_multigraph_input_raise(self, dod):
         # cases where NetworkXError is raised
-        pytest.raises(nx.NetworkXError, self.Graph, dod, multigraph_input=True)
-        pytest.raises(
-            nx.NetworkXError,
-            nx.to_networkx_graph,
-            dod,
-            create_using=self.Graph,
-            multigraph_input=True,
-        )
+        with pytest.raises(nx.NetworkXError):
+            self.Graph(dod, multigraph_input=True)
+        with pytest.raises(nx.NetworkXError):
+            nx.to_networkx_graph(
+                dod,
+                create_using=self.Graph,
+                multigraph_input=True,
+            )
 
     def test_getitem(self):
         G = self.K3
