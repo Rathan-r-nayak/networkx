@@ -5,7 +5,7 @@ Cycle finding algorithms
 """
 
 from collections import defaultdict
-from itertools import combinations, product
+from itertools import chain, combinations, product
 from math import inf
 
 import networkx as nx
@@ -1078,10 +1078,7 @@ def minimum_cycle_basis(G, weight=None):
     simple_cycles, cycle_basis
     """
     # We first split the graph in connected subgraphs
-    return sum(
-        (_min_cycle_basis(G.subgraph(c), weight) for c in nx.connected_components(G)),
-        [],
-    )
+    return list(chain.from_iterable(_min_cycle_basis(G.subgraph(c), weight) for c in nx.connected_components(G)))
 
 
 def _min_cycle_basis(G, weight):
