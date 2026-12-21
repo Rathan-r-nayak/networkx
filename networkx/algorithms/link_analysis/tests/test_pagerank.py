@@ -108,7 +108,8 @@ class TestPageRank:
     def test_zero_personalization_vector(self, alg):
         G = nx.complete_graph(4)
         personalize = {0: 0, 1: 0, 2: 0, 3: 0}
-        pytest.raises(ZeroDivisionError, alg, G, personalization=personalize)
+        with pytest.raises(ZeroDivisionError):
+            alg(G, personalization=personalize)
 
     @pytest.mark.parametrize("alg", (nx.pagerank, _pagerank_python))
     def test_one_nonzero_personalization_value(self, alg):
