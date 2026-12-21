@@ -11,10 +11,10 @@ class TestIsSemiconnected:
         pytest.raises(nx.NetworkXNotImplemented, nx.is_semiconnected, nx.MultiGraph())
 
     def test_empty(self):
-        pytest.raises(nx.NetworkXPointlessConcept, nx.is_semiconnected, nx.DiGraph())
-        pytest.raises(
-            nx.NetworkXPointlessConcept, nx.is_semiconnected, nx.MultiDiGraph()
-        )
+	        with pytest.raises(nx.NetworkXPointlessConcept):
+	            nx.is_semiconnected(nx.DiGraph())
+	        with pytest.raises(nx.NetworkXPointlessConcept):
+	            nx.is_semiconnected(nx.MultiDiGraph())
 
     def test_single_node_graph(self):
         G = nx.DiGraph()
