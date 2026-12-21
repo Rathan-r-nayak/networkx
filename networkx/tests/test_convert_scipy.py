@@ -102,7 +102,8 @@ class TestConvertScipy:
 
         # Test nodelist contains non-nodes
         non_nl = [-1, 0, 1, 2]
-        pytest.raises(nx.NetworkXError, nx.to_scipy_sparse_array, P3, nodelist=non_nl)
+        with pytest.raises(nx.NetworkXError):
+            nx.to_scipy_sparse_array(P3, nodelist=non_nl)
 
     def test_weight_keyword(self):
         WP4 = nx.Graph()
