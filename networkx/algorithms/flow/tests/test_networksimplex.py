@@ -337,7 +337,8 @@ def test_deadend():
     G.nodes[3]["demand"] = 13
 
     G.add_edges_from([(0, 2), (0, 3), (2, 1)], capacity=20, weight=0.1)
-    pytest.raises(nx.NetworkXUnfeasible, nx.network_simplex, G)
+    with pytest.raises(nx.NetworkXUnfeasible):
+        nx.network_simplex(G)
 
 
 def test_infinite_capacity_neg_digon():
