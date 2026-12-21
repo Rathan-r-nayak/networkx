@@ -280,7 +280,8 @@ class TestDAG:
 
         pytest.raises(nx.NetworkXUnfeasible, unfeasible)
         pytest.raises(nx.NetworkXNotImplemented, not_implemented)
-        pytest.raises(nx.NetworkXNotImplemented, not_implemented_2)
+        with pytest.raises(nx.NetworkXNotImplemented):
+            not_implemented_2()
 
     def test_all_topological_sorts_4(self):
         DG = nx.DiGraph()
