@@ -215,7 +215,8 @@ class TestGeneratorsRandom:
         pytest.raises(nx.NetworkXError, dbag, 100, m1, m2, -0.5)
         pytest.raises(nx.NetworkXError, dbag, 100, m1, m2, 1.5)
         initial = nx.complete_graph(max(m1, m2) - 1)
-        pytest.raises(nx.NetworkXError, dbag, 100, m1, m2, p, initial_graph=initial)
+        with pytest.raises(nx.NetworkXError):
+        	dbag(100, m1, m2, p, initial_graph=initial)
 
     def test_extended_barabasi_albert(self, m=2):
         """
