@@ -208,7 +208,8 @@ def test_negcycle_infcap():
     G.add_edge("b", "d", weight=1)
     G.add_edge("d", "c", weight=-2)
     G.add_edge("d", "t", weight=1, capacity=3)
-    pytest.raises(nx.NetworkXUnfeasible, nx.network_simplex, G)
+    with pytest.raises(nx.NetworkXUnfeasible):
+        nx.network_simplex(G)
 
 
 def test_transshipment():
