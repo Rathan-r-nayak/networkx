@@ -304,20 +304,18 @@ class TestGeneratorsBipartite:
             bseq,
             create_using=nx.DiGraph,
         )
-        pytest.raises(
-            nx.NetworkXError,
-            alternating_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.DiGraph,
-        )
-        pytest.raises(
-            nx.NetworkXError,
-            alternating_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.MultiDiGraph,
-        )
+        with pytest.raises(nx.NetworkXError):
+            alternating_havel_hakimi_graph(
+                aseq,
+                bseq,
+                create_using=nx.DiGraph,
+            )
+        with pytest.raises(nx.NetworkXError):
+            alternating_havel_hakimi_graph(
+                aseq,
+                bseq,
+                create_using=nx.MultiDiGraph,
+            )
 
     def test_preferential_attachment(self):
         aseq = [3, 2, 1, 1]
