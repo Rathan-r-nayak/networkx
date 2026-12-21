@@ -23,14 +23,19 @@ def test_valid_degree_sequence2():
 
 
 def test_string_input():
-    pytest.raises(nx.NetworkXException, nx.is_graphical, [], "foo")
-    pytest.raises(nx.NetworkXException, nx.is_graphical, ["red"], "hh")
-    pytest.raises(nx.NetworkXException, nx.is_graphical, ["red"], "eg")
+    with pytest.raises(nx.NetworkXException):
+        nx.is_graphical([], "foo")
+    with pytest.raises(nx.NetworkXException):
+        nx.is_graphical(["red"], "hh")
+    with pytest.raises(nx.NetworkXException):
+        nx.is_graphical(["red"], "eg")
 
 
 def test_non_integer_input():
-    pytest.raises(nx.NetworkXException, nx.is_graphical, [72.5], "eg")
-    pytest.raises(nx.NetworkXException, nx.is_graphical, [72.5], "hh")
+    with pytest.raises(nx.NetworkXException):
+        nx.is_graphical([72.5], "eg")
+    with pytest.raises(nx.NetworkXException):
+        nx.is_graphical([72.5], "hh")
 
 
 def test_negative_input():
