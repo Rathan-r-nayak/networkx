@@ -48,4 +48,4 @@ class CommonNeighbors:
         set(nx.common_neighbors(self.star_graph, 4, 5))
 
     def time_complete(self, num_nodes):
-        set(nx.common_neighbors(self.complete_graph, 0, num_nodes // 2))
+        list(nx.common_neighbors(self.complete_graph, 0, num_nodes // 2))
