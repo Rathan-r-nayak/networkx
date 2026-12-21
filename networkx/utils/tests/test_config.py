@@ -39,7 +39,7 @@ def test_config_empty(cfg):
         cfg["x"]
     assert len(cfg) == 0
     assert "x" not in cfg
-    assert cfg == cfg
+    assert cfg.get("nonexistent", "default") == "default"
     assert cfg.get("x", 2) == 2
     assert set(cfg.keys()) == set()
     assert set(cfg.values()) == set()
