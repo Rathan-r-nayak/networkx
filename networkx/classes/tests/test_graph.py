@@ -591,8 +591,10 @@ class BaseAttrGraphTester(BaseGraphTester):
         assert H is H2._graph
         assert H2.has_edge(0, 1)
         assert H2.has_edge(1, 0)
-        pytest.raises(nx.NetworkXError, H2.add_node, -1)
-        pytest.raises(nx.NetworkXError, H2.add_edge, 1, 2)
+        with pytest.raises(nx.NetworkXError):
+            H2.add_node(-1)
+        with pytest.raises(nx.NetworkXError):
+            H2.add_edge(1, 2)
         H.add_edge(1, 2)
         assert H2.has_edge(1, 2)
         assert H2.has_edge(2, 1)
