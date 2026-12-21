@@ -313,7 +313,7 @@ def boykov_kolmogorov_impl(G, s, t, capacity, residual, cutoff):
                 nbrs = (
                     (n, attr, dist[n]) for n, attr in neighbors[u].items() if n in tree
                 )
-                for v, attr, d in sorted(nbrs, key=itemgetter(2)):
+                for v, attr, distance in sorted(nbrs, key=itemgetter(2)):
                     if attr["capacity"] - attr["flow"] > 0:
                         if v not in active:
                             active.append(v)
