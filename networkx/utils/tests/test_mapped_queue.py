@@ -226,7 +226,8 @@ class TestMappedDict(TestMappedQueue):
 
     def test_empty_pop(self):
         q = MappedQueue()
-        pytest.raises(IndexError, q.pop)
+        with pytest.raises(IndexError):
+            q.pop()
 
     def test_incomparable_ties(self):
         d = {5: 0, 4: 0, "a": 0, 2: 0, 1: 0}
