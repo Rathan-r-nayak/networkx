@@ -213,8 +213,10 @@ class TestSimulatedAnnealingTSP(TestBase):
 
     def test_error_on_input_order_mistake(self):
         # see issue #4846 https://github.com/networkx/networkx/issues/4846
-        pytest.raises(TypeError, self.tsp, self.UG, weight="weight")
-        pytest.raises(nx.NetworkXError, self.tsp, self.UG, "weight")
+        with pytest.raises(TypeError):
+            self.tsp(self.UG, weight="weight")
+        with pytest.raises(nx.NetworkXError):
+            self.tsp(self.UG, "weight")
 
     def test_not_complete_graph(self):
         pytest.raises(nx.NetworkXError, self.tsp, self.incompleteUG, "greedy", source=0)
