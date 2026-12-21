@@ -71,12 +71,8 @@ class TestColoring:
 
     def test_bad_inputs(self):
         graph = one_node_graph()
-        pytest.raises(
-            nx.NetworkXError,
-            nx.coloring.greedy_color,
-            graph,
-            strategy="invalid strategy",
-        )
+        with pytest.raises(nx.NetworkXError):
+            nx.coloring.greedy_color(graph, strategy="invalid strategy")
 
     def test_strategy_as_function(self):
         graph = lf_shc()
