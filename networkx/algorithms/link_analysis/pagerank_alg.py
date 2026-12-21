@@ -264,7 +264,7 @@ def google_matrix(
         # Convert the dangling dictionary into an array in nodelist order
         dangling_weights = np.array([dangling.get(n, 0) for n in nodelist], dtype=float)
         dangling_weights /= dangling_weights.sum()
-    dangling_nodes = np.where(A.sum(axis=1) == 0)[0]
+    dangling_nodes = np.nonzero(A.sum(axis=1) == 0)[0]
 
     # Assign dangling_weights to any dangling nodes (nodes with no out links)
     A[dangling_nodes] = dangling_weights
