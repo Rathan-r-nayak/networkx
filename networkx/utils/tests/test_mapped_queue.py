@@ -230,7 +230,8 @@ class TestMappedDict(TestMappedQueue):
 
     def test_incomparable_ties(self):
         d = {5: 0, 4: 0, "a": 0, 2: 0, 1: 0}
-        pytest.raises(TypeError, MappedQueue, d)
+        with pytest.raises(TypeError):
+            MappedQueue(d)
 
     def test_push(self):
         to_push = [6, 1, 4, 3, 2, 5, 0]
