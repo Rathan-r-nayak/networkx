@@ -637,9 +637,8 @@ def test_missing_node_attr_subgraph_hash():
     G = nx.Graph()
     G.add_nodes_from([(1, {"node_attr1": "a"}), (2, {})])
     G.add_edges_from([(1, 2), (2, 3), (3, 1), (1, 4)])
-    pytest.raises(
-        KeyError, nx.weisfeiler_lehman_subgraph_hashes, G, node_attr="node_attr1"
-    )
+    with pytest.raises(KeyError):
+        nx.weisfeiler_lehman_subgraph_hashes(G, node_attr="node_attr1")
 
 
 def test_isomorphic_edge_attr_and_node_attr_subgraph_hash():
