@@ -281,7 +281,7 @@ def attribute_ac(M):
     .. [1] M. E. J. Newman, Mixing patterns in networks,
        Physical Review E, 67 026126, 2003
     """
-    if M.sum() != 1.0:
+    if not np.isclose(M.sum(), 1.0):
         M = M / M.sum()
     s = (M @ M).sum()
     t = M.trace()
@@ -294,7 +294,7 @@ def _numeric_ac(M, mapping):
     # numeric assortativity coefficient, pearsonr
     import numpy as np
 
-    if M.sum() != 1.0:
+    if not np.isclose(M.sum(), 1.0):
         M = M / M.sum()
     x = np.array(list(mapping.keys()))
     y = x  # x and y have the same support
