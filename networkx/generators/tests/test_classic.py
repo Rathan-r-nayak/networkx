@@ -375,14 +375,18 @@ class TestGeneratorClassic:
         assert nx.number_of_edges(G) == len(m) * (len(m) - 1) / 2 + len(n)
 
     def test_lollipop_graph_exceptions(self):
-        # Raise NetworkXError if m<2
-        pytest.raises(nx.NetworkXError, nx.lollipop_graph, -1, 2)
-        pytest.raises(nx.NetworkXError, nx.lollipop_graph, 1, 20)
-        pytest.raises(nx.NetworkXError, nx.lollipop_graph, "", 20)
-        pytest.raises(nx.NetworkXError, nx.lollipop_graph, "a", 20)
+        with pytest.raises(nx.NetworkXError):
+        	nx.lollipop_graph(-1, 2)
+        with pytest.raises(nx.NetworkXError):
+        	nx.lollipop_graph(1, 20)
+        with pytest.raises(nx.NetworkXError):
+        	nx.lollipop_graph("", 20)
+        with pytest.raises(nx.NetworkXError):
+        	nx.lollipop_graph("a", 20)
 
         # Raise NetworkXError if n<0
-        pytest.raises(nx.NetworkXError, nx.lollipop_graph, 5, -2)
+        with pytest.raises(nx.NetworkXError):
+        	nx.lollipop_graph(5, -2)
 
         # raise NetworkXError if create_using is directed
         with pytest.raises(nx.NetworkXError):
