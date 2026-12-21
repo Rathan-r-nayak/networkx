@@ -32,7 +32,8 @@ class TestReverseView:
 
     def test_exceptions(self):
         G = nx.Graph()
-        pytest.raises(nx.NetworkXNotImplemented, nx.reverse_view, G)
+        with pytest.raises(nx.NetworkXNotImplemented):
+            nx.reverse_view(G)
 
     def test_subclass(self):
         class MyGraph(nx.DiGraph):
