@@ -97,7 +97,8 @@ class TestGeneratorsBipartite:
 
         aseq = [3, 3, 3, 3]
         bseq = [2, 2, 2, 2, 2]
-        pytest.raises(nx.NetworkXError, configuration_model, aseq, bseq)
+        with pytest.raises(nx.NetworkXError):
+            configuration_model(aseq, bseq)
 
         aseq = [3, 3, 3, 3]
         bseq = [2, 2, 2, 2, 2, 2]
