@@ -168,9 +168,9 @@ def rooted_tree_isomorphism(t1, root1, t2, root2):
         # now assign labels to these nodes, according to the sorted order
         # starting from 0, where identical ordered_labels get the same label
         current = 0
-        for i, (ol, v) in enumerate(forlabel):
+        for idx, (ol, v) in enumerate(forlabel):
             # advance to next label if not 0, and different from previous
-            if (i != 0) and (ol != forlabel[i - 1][0]):
+            if (idx != 0) and (ol != forlabel[idx - 1][0]):
                 current += 1
             label[v] = current
 
