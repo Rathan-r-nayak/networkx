@@ -182,7 +182,8 @@ class TestGeneratorInverseLine:
     def test_selfloops_error(self):
         G = nx.cycle_graph(4)
         G.add_edge(0, 0)
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
     def test_non_line_graphs(self):
         # Tests several known non-line graphs for impossibility
