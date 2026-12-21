@@ -288,8 +288,10 @@ class TestGeneratorsRandom:
 
     def test_watts_strogatz_big_k(self):
         # Test to make sure than n <= k
-        pytest.raises(nx.NetworkXError, nx.watts_strogatz_graph, 10, 11, 0.25)
-        pytest.raises(nx.NetworkXError, nx.newman_watts_strogatz_graph, 10, 11, 0.25)
+        with pytest.raises(nx.NetworkXError):
+            nx.watts_strogatz_graph(10, 11, 0.25)
+        with pytest.raises(nx.NetworkXError):
+            nx.newman_watts_strogatz_graph(10, 11, 0.25)
 
         # could create an infinite loop, now doesn't
         # infinite loop used to occur when a node has degree n-1 and needs to rewire
