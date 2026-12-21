@@ -171,9 +171,10 @@ class TestStronglyConnected:
         assert list(nx.strongly_connected_components(G)) == []
         assert list(nx.kosaraju_strongly_connected_components(G)) == []
         assert len(nx.condensation(G)) == 0
-        pytest.raises(
-            nx.NetworkXPointlessConcept, nx.is_strongly_connected, nx.DiGraph()
-        )
+        with pytest.raises(
+            nx.NetworkXPointlessConcept, match=None,
+        ):
+            nx.is_strongly_connected(nx.DiGraph())
 
     def test_single_scc_early_exit(self):
         # Exercises the early-exit branch of strongly_connected_components:
