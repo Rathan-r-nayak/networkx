@@ -61,22 +61,24 @@ class TestColoring:
     def test_interchange_invalid(self):
         graph = one_node_graph()
         for strategy in INTERCHANGE_INVALID:
-            pytest.raises(
+            with pytest.raises(
                 nx.NetworkXPointlessConcept,
-                nx.coloring.greedy_color,
-                graph,
-                strategy=strategy,
-                interchange=True,
-            )
+            ) as exc_info:
+                nx.coloring.greedy_color(
+                    graph,
+                    strategy=strategy,
+                    interchange=True,
+                )
 
     def test_bad_inputs(self):
         graph = one_node_graph()
-        pytest.raises(
+        with pytest.raises(
             nx.NetworkXError,
-            nx.coloring.greedy_color,
-            graph,
-            strategy="invalid strategy",
-        )
+        ):
+            nx.coloring.greedy_color(
+                graph,
+                strategy="invalid strategy",
+            )
 
     def test_strategy_as_function(self):
         graph = lf_shc()
