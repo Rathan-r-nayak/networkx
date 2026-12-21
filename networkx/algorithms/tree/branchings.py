@@ -381,7 +381,7 @@ def maximum_branching(
 
         Q_nodes = nx.shortest_path(B, v, u)
         Q_edges = [
-            list(B[Q_nodes[i]][vv].keys())[0] for i, vv in enumerate(Q_nodes[1:])
+            next(iter(B[Q_nodes[i]][vv].keys())) for i, vv in enumerate(Q_nodes[1:])
         ]
         Q_edges.append(desired_edge[2])  # Add the new edge key to complete the circuit
 
