@@ -358,8 +358,8 @@ class TestWeightedDistance:
             == 0.9
             != nx.radius(self.G, usebounds=True, weight="high_cost")
         )
-        assert nx.radius(self.G, usebounds=True, weight="high_cost") == nx.radius(
-            self.G, usebounds=True, weight="high_cost"
+        assert nx.radius(self.G, usebounds=True, weight="high_cost") != nx.radius(
+            self.G, usebounds=True, weight=None
         )
 
     def test_bound_radius_weight_fn(self):
