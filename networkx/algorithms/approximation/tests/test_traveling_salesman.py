@@ -936,7 +936,8 @@ def test_asadpour_empty_graph():
     """
     G = nx.DiGraph()
 
-    pytest.raises(nx.NetworkXError, nx_app.asadpour_atsp, G)
+    with pytest.raises(nx.NetworkXError):
+        nx_app.asadpour_atsp(G)
 
 
 def test_asadpour_small_graphs():
