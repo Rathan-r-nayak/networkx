@@ -233,27 +233,12 @@ class TestGeneratorsBipartite:
         assert not G.is_multigraph()
         assert not G.is_directed()
 
-        pytest.raises(
-            nx.NetworkXError,
-            reverse_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.DiGraph,
-        )
-        pytest.raises(
-            nx.NetworkXError,
-            reverse_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.DiGraph,
-        )
-        pytest.raises(
-            nx.NetworkXError,
-            reverse_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.MultiDiGraph,
-        )
+        with pytest.raises(nx.NetworkXError):
+            reverse_havel_hakimi_graph(aseq, bseq, create_using=nx.DiGraph)
+        with pytest.raises(nx.NetworkXError):
+            reverse_havel_hakimi_graph(aseq, bseq, create_using=nx.DiGraph)
+        with pytest.raises(nx.NetworkXError):
+            reverse_havel_hakimi_graph(aseq, bseq, create_using=nx.MultiDiGraph)
 
     def test_alternating_havel_hakimi_graph(self):
         aseq = []
@@ -269,7 +254,8 @@ class TestGeneratorsBipartite:
 
         aseq = [3, 3, 3, 3]
         bseq = [2, 2, 2, 2, 2]
-        pytest.raises(nx.NetworkXError, alternating_havel_hakimi_graph, aseq, bseq)
+        with pytest.raises(nx.NetworkXError):
+            alternating_havel_hakimi_graph(aseq, bseq)
 
         bseq = [2, 2, 2, 2, 2, 2]
         G = alternating_havel_hakimi_graph(aseq, bseq)
