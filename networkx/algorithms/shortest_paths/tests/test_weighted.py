@@ -576,38 +576,35 @@ class TestBellmanFordAndGoldbergRadzik(WeightedTestBase):
             pytest.raises(nx.NetworkXUnbounded, nx.goldberg_radzik, G, i)
         G = nx.cycle_graph(5)  # undirected Graph
         G.add_edge(1, 2, weight=-3)
-        for i in range(5):
-            pytest.raises(
-                nx.NetworkXUnbounded, nx.single_source_bellman_ford_path, G, i
-            )
-            pytest.raises(
-                nx.NetworkXUnbounded, nx.single_source_bellman_ford_path_length, G, i
-            )
-            pytest.raises(nx.NetworkXUnbounded, nx.single_source_bellman_ford, G, i)
-            pytest.raises(
-                nx.NetworkXUnbounded, nx.bellman_ford_predecessor_and_distance, G, i
-            )
-            pytest.raises(nx.NetworkXUnbounded, nx.goldberg_radzik, G, i)
+        with pytest.raises(nx.NetworkXUnbounded):
+            for func in (
+                nx.single_source_bellman_ford_path,
+                nx.single_source_bellman_ford_path_length,
+                nx.single_source_bellman_ford,
+                nx.bellman_ford_predecessor_and_distance,
+                nx.goldberg_radzik,
+            ):
+                func(G, i)
         G = nx.DiGraph([(1, 1, {"weight": -1})])
-        pytest.raises(nx.NetworkXUnbounded, nx.single_source_bellman_ford_path, G, 1)
-        pytest.raises(
-            nx.NetworkXUnbounded, nx.single_source_bellman_ford_path_length, G, 1
-        )
-        pytest.raises(nx.NetworkXUnbounded, nx.single_source_bellman_ford, G, 1)
-        pytest.raises(
-            nx.NetworkXUnbounded, nx.bellman_ford_predecessor_and_distance, G, 1
-        )
-        pytest.raises(nx.NetworkXUnbounded, nx.goldberg_radzik, G, 1)
+        with pytest.raises(nx.NetworkXUnbounded):
+            for func in (
+                nx.single_source_bellman_ford_path,
+                nx.single_source_bellman_ford_path_length,
+                nx.single_source_bellman_ford,
+                nx.bellman_ford_predecessor_and_distance,
+                nx.goldberg_radzik,
+            ):
+                func(G, 1)
         G = nx.MultiDiGraph([(1, 1, {"weight": -1})])
-        pytest.raises(nx.NetworkXUnbounded, nx.single_source_bellman_ford_path, G, 1)
-        pytest.raises(
-            nx.NetworkXUnbounded, nx.single_source_bellman_ford_path_length, G, 1
-        )
-        pytest.raises(nx.NetworkXUnbounded, nx.single_source_bellman_ford, G, 1)
-        pytest.raises(
-            nx.NetworkXUnbounded, nx.bellman_ford_predecessor_and_distance, G, 1
-        )
-        pytest.raises(nx.NetworkXUnbounded, nx.goldberg_radzik, G, 1)
+        with pytest.raises(nx.NetworkXUnbounded):
+            for func in (
+                nx.single_source_bellman_ford_path,
+                nx.single_source_bellman_ford_path_length,
+                nx.single_source_bellman_ford,
+                nx.bellman_ford_predecessor_and_distance,
+                nx.goldberg_radzik,
+            ):
+                func(G, 1)
 
     def test_zero_cycle(self):
         G = nx.cycle_graph(5, create_using=nx.DiGraph())
