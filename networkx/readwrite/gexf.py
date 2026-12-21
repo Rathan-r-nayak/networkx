@@ -285,8 +285,8 @@ class GEXF:
             "NS_XSI": "http://www.w3.org/2001/XMLSchema-instance",
             "SCHEMALOCATION": " ".join(
                 [
-                    "http://www.gexf.net/1.1draft",
-                    "http://www.gexf.net/1.1draft/gexf.xsd",
+                    "https://www.gexf.net/1.1draft",
+                    "https://www.gexf.net/1.1draft/gexf.xsd",
                 ]
             ),
             "VERSION": "1.1",
