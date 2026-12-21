@@ -88,10 +88,14 @@ class TestGrid2DGraph:
         assert list(G.edges()) == list(H.edges())
 
     def test_exceptions(self):
-        pytest.raises(nx.NetworkXError, nx.grid_2d_graph, -3, 2)
-        pytest.raises(nx.NetworkXError, nx.grid_2d_graph, 3, -2)
-        pytest.raises(TypeError, nx.grid_2d_graph, 3.3, 2)
-        pytest.raises(TypeError, nx.grid_2d_graph, 3, 2.2)
+        with pytest.raises(nx.NetworkXError):
+            nx.grid_2d_graph(-3, 2)
+        with pytest.raises(nx.NetworkXError):
+            nx.grid_2d_graph(3, -2)
+        with pytest.raises(TypeError):
+            nx.grid_2d_graph(3.3, 2)
+        with pytest.raises(TypeError):
+            nx.grid_2d_graph(3, 2.2)
 
     def test_node_input(self):
         G = nx.grid_2d_graph(4, 2, periodic=True)
