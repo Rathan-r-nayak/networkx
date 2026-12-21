@@ -81,7 +81,8 @@ class TestGeneratorsBipartite:
 
         # raise when node sets are not distinct
         for n1, n2 in [([1, 2], 3), (3, [1, 2]), ("abc", "bcd")]:
-            pytest.raises(nx.NetworkXError, complete_bipartite_graph, n1, n2)
+            with pytest.raises(nx.NetworkXError):
+                complete_bipartite_graph(n1, n2)
 
     def test_configuration_model(self):
         aseq = []
