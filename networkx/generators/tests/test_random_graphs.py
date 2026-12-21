@@ -251,9 +251,12 @@ class TestGeneratorsRandom:
 
         # Testing exceptions
         ebag = nx.extended_barabasi_albert_graph
-        pytest.raises(nx.NetworkXError, ebag, m, m, 0, 0)
-        pytest.raises(nx.NetworkXError, ebag, 1, 0.5, 0, 0)
-        pytest.raises(nx.NetworkXError, ebag, 100, 2, 0.5, 0.5)
+        with pytest.raises(nx.NetworkXError):
+            ebag(m, m, 0, 0)
+        with pytest.raises(nx.NetworkXError):
+            ebag(1, 0.5, 0, 0)
+        with pytest.raises(nx.NetworkXError):
+            ebag(100, 2, 0.5, 0.5)
 
     def test_random_zero_regular_graph(self):
         """Tests that a 0-regular graph has the correct number of nodes and
