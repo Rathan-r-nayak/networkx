@@ -294,7 +294,8 @@ def _numeric_ac(M, mapping):
     # numeric assortativity coefficient, pearsonr
     import numpy as np
 
-    if M.sum() != 1.0:
+    s = np.finfo(float).eps
+    if not np.isclose(M.sum(), 1.0, atol=s):
         M = M / M.sum()
     x = np.array(list(mapping.keys()))
     y = x  # x and y have the same support
