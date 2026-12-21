@@ -269,7 +269,8 @@ class TestGeneratorsBipartite:
 
         aseq = [3, 3, 3, 3]
         bseq = [2, 2, 2, 2, 2]
-        pytest.raises(nx.NetworkXError, alternating_havel_hakimi_graph, aseq, bseq)
+        with pytest.raises(nx.NetworkXError):
+            alternating_havel_hakimi_graph(aseq, bseq)
 
         bseq = [2, 2, 2, 2, 2, 2]
         G = alternating_havel_hakimi_graph(aseq, bseq)
