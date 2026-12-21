@@ -329,27 +329,12 @@ class TestGeneratorsBipartite:
         assert not G.is_multigraph()
         assert not G.is_directed()
 
-        pytest.raises(
-            nx.NetworkXError,
-            preferential_attachment_graph,
-            aseq,
-            0.5,
-            create_using=nx.DiGraph(),
-        )
-        pytest.raises(
-            nx.NetworkXError,
-            preferential_attachment_graph,
-            aseq,
-            0.5,
-            create_using=nx.DiGraph(),
-        )
-        pytest.raises(
-            nx.NetworkXError,
-            preferential_attachment_graph,
-            aseq,
-            0.5,
-            create_using=nx.DiGraph(),
-        )
+        with pytest.raises(nx.NetworkXError):
+            preferential_attachment_graph(aseq, 0.5, create_using=nx.DiGraph())
+        with pytest.raises(nx.NetworkXError):
+            preferential_attachment_graph(aseq, 0.5, create_using=nx.DiGraph())
+        with pytest.raises(nx.NetworkXError):
+            preferential_attachment_graph(aseq, 0.5, create_using=nx.DiGraph())
 
     def test_random_graph(self):
         n = 10
