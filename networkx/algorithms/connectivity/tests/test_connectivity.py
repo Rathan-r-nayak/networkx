@@ -326,7 +326,8 @@ def test_cutoff():
 
 def test_invalid_auxiliary():
     G = nx.complete_graph(5)
-    pytest.raises(nx.NetworkXError, local_node_connectivity, G, 0, 3, auxiliary=G)
+    with pytest.raises(nx.NetworkXError):
+    	local_node_connectivity(G, 0, 3, auxiliary=G)
 
 
 def test_interface_only_source():
