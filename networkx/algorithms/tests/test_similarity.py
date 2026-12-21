@@ -731,7 +731,8 @@ class TestSimilarity:
     @pytest.mark.parametrize("alg", simrank_algs)
     def test_simrank_max_iterations(self, alg):
         G = nx.cycle_graph(5)
-        pytest.raises(nx.ExceededMaxIterations, alg, G, max_iterations=10)
+        with pytest.raises(nx.ExceededMaxIterations):
+            alg(G, max_iterations=10)
 
     def test_simrank_source_not_found(self):
         G = nx.cycle_graph(5)
