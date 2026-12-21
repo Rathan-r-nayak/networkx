@@ -468,8 +468,10 @@ class TestMaxFlowMinCutInterface:
         G.add_weighted_edges_from([(0, 1, 1), (1, 2, 1), (2, 3, 1)], weight="capacity")
         for flow_func in interface_funcs:
             for element in elements:
-                pytest.raises(nx.NetworkXError, flow_func, G, 0, 1, flow_func=element)
-                pytest.raises(nx.NetworkXError, flow_func, G, 0, 1, flow_func=element)
+                with pytest.raises(nx.NetworkXError):
+                    flow_func(G, 0, 1, flow_func=element)
+                with pytest.raises(nx.NetworkXError):
+                    flow_func(G, 0, 1, flow_func=element)
 
     def test_flow_func_parameters(self):
         G = self.G
