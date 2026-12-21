@@ -20,7 +20,8 @@ def test_iterator_vs_iterable():
     assert list(nx.community.label_propagation_communities(G)) == [{"a"}]
     for community in nx.community.label_propagation_communities(G):
         assert community == {"a"}
-    pytest.raises(TypeError, next, nx.community.label_propagation_communities(G))
+    with pytest.raises(TypeError):
+    	next(nx.community.label_propagation_communities(G))
 
 
 def test_one_node():
