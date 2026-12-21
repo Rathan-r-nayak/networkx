@@ -91,13 +91,13 @@ def dispersion(G, u=None, v=None, normalized=True, alpha=1.0, b=0.0, c=0.0):
                     results[u][v] = _dispersion(G, u, v)
         # u is not specified, but v is
         else:
-            results = dict.fromkeys(G[v], {})
+            results = {u: {} for u in G[v]}
             for u in G[v]:
                 results[u] = _dispersion(G, v, u)
     else:
         # u is specified with no target v
         if v is None:
-            results = dict.fromkeys(G[u], {})
+            results = {v: {} for v in G[u]}
             for v in G[u]:
                 results[v] = _dispersion(G, u, v)
         # both u and v are specified
