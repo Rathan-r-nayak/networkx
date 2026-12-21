@@ -151,8 +151,10 @@ class TestGreedyTSP(TestBase):
         validate_solution(cycle, cost, ["D", "C", "A", "B", "D"], 27.0)
 
     def test_not_complete_graph(self):
-        pytest.raises(nx.NetworkXError, nx_app.greedy_tsp, self.incompleteUG)
-        pytest.raises(nx.NetworkXError, nx_app.greedy_tsp, self.incompleteDG)
+        with pytest.raises(nx.NetworkXError):
+            nx_app.greedy_tsp(self.incompleteUG)
+        with pytest.raises(nx.NetworkXError):
+            nx_app.greedy_tsp(self.incompleteDG)
 
     def test_not_weighted_graph(self):
         nx_app.greedy_tsp(self.unweightedUG)
