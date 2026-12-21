@@ -144,13 +144,14 @@ def test_invalid_k():
 
 def test_unfeasible():
     G = tarjan_bridge_graph()
-    pytest.raises(nx.NetworkXUnfeasible, list, k_edge_augmentation(G, k=1, avail=[]))
+    with pytest.raises(nx.NetworkXUnfeasible):
+        list(k_edge_augmentation(G, k=1, avail=[]))
 
-    pytest.raises(nx.NetworkXUnfeasible, list, k_edge_augmentation(G, k=2, avail=[]))
+    with pytest.raises(nx.NetworkXUnfeasible):
+        list(k_edge_augmentation(G, k=2, avail=[]))
 
-    pytest.raises(
-        nx.NetworkXUnfeasible, list, k_edge_augmentation(G, k=2, avail=[(7, 9)])
-    )
+    with pytest.raises(nx.NetworkXUnfeasible):
+        list(k_edge_augmentation(G, k=2, avail=[(7, 9)]))
 
     # partial solutions should not error if real solutions are infeasible
     aug_edges = list(k_edge_augmentation(G, k=2, avail=[(7, 9)], partial=True))
