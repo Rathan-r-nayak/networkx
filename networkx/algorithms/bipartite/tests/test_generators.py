@@ -247,13 +247,8 @@ class TestGeneratorsBipartite:
             bseq,
             create_using=nx.DiGraph,
         )
-        pytest.raises(
-            nx.NetworkXError,
-            reverse_havel_hakimi_graph,
-            aseq,
-            bseq,
-            create_using=nx.MultiDiGraph,
-        )
+        with pytest.raises(nx.NetworkXError):
+            reverse_havel_hakimi_graph(aseq, bseq, create_using=nx.MultiDiGraph)
 
     def test_alternating_havel_hakimi_graph(self):
         aseq = []
