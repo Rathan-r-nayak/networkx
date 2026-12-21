@@ -148,7 +148,8 @@ class TestDAG:
         DG.add_edge(3, 2)
 
         for algorithm in [nx.topological_sort, nx.lexicographical_topological_sort]:
-            pytest.raises(nx.NetworkXUnfeasible, _consume, algorithm(DG))
+            with pytest.raises(nx.NetworkXUnfeasible):
+                _consume(algorithm(DG))
 
         DG.remove_edge(2, 3)
 
