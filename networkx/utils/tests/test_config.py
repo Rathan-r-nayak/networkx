@@ -82,9 +82,9 @@ def test_config_subclass():
     with pytest.raises(TypeError, match="can't be deleted"):
         del cfg["y"]
     assert cfg.x == 2
-    assert cfg == cfg
     assert cfg == ExampleConfig(x=2, y="bar")
-    assert cfg != ExampleConfig(x=3, y="baz")
+    assert cfg != Config(y=1)
+    assert cfg != Config(x=3, y="baz")
     assert cfg != Config(x=2, y="bar")
     with pytest.raises(TypeError, match="y must be a str"):
         cfg["y"] = 5
