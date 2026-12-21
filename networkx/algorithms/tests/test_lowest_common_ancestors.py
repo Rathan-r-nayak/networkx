@@ -291,7 +291,8 @@ class TestDAGLCA:
         assert dict(gen) == {(-1, -1): -1}
 
     def test_all_pairs_lca_null_graph(self):
-        pytest.raises(nx.NetworkXPointlessConcept, all_pairs_lca, nx.DiGraph())
+        with pytest.raises(nx.NetworkXPointlessConcept):
+            all_pairs_lca(nx.DiGraph())
 
     def test_all_pairs_lca_non_dags(self):
         pytest.raises(nx.NetworkXError, all_pairs_lca, nx.DiGraph([(3, 4), (4, 3)]))
