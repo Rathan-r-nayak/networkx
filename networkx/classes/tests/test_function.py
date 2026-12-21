@@ -260,16 +260,26 @@ class TestFunction:
     def test_freeze(self):
         G = nx.freeze(self.G)
         assert G.frozen
-        pytest.raises(nx.NetworkXError, G.add_node, 1)
-        pytest.raises(nx.NetworkXError, G.add_nodes_from, [1])
-        pytest.raises(nx.NetworkXError, G.remove_node, 1)
-        pytest.raises(nx.NetworkXError, G.remove_nodes_from, [1])
-        pytest.raises(nx.NetworkXError, G.add_edge, 1, 2)
-        pytest.raises(nx.NetworkXError, G.add_edges_from, [(1, 2)])
-        pytest.raises(nx.NetworkXError, G.remove_edge, 1, 2)
-        pytest.raises(nx.NetworkXError, G.remove_edges_from, [(1, 2)])
-        pytest.raises(nx.NetworkXError, G.clear_edges)
-        pytest.raises(nx.NetworkXError, G.clear)
+        with pytest.raises(nx.NetworkXError):
+            G.add_node(1)
+        with pytest.raises(nx.NetworkXError):
+            G.add_nodes_from([1])
+        with pytest.raises(nx.NetworkXError):
+            G.remove_node(1)
+        with pytest.raises(nx.NetworkXError):
+            G.remove_nodes_from([1])
+        with pytest.raises(nx.NetworkXError):
+            G.add_edge(1, 2)
+        with pytest.raises(nx.NetworkXError):
+            G.add_edges_from([(1, 2)])
+        with pytest.raises(nx.NetworkXError):
+            G.remove_edge(1, 2)
+        with pytest.raises(nx.NetworkXError):
+            G.remove_edges_from([(1, 2)])
+        with pytest.raises(nx.NetworkXError):
+            G.clear_edges()
+        with pytest.raises(nx.NetworkXError):
+            G.clear()
 
     def test_is_frozen(self):
         assert not nx.is_frozen(self.G)
