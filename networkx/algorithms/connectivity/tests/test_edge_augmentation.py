@@ -93,7 +93,8 @@ def test_is_k_edge_connected_exceptions():
         2,
         k=0,
     )
-    pytest.raises(ValueError, is_locally_k_edge_connected, nx.Graph(), 1, 2, k=0)
+    with pytest.raises(ValueError):
+        is_locally_k_edge_connected(nx.Graph(), 1, 2, k=0)
 
 
 def test_is_locally_k_edge_connected():
