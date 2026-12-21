@@ -607,7 +607,9 @@ class TestBellmanFordAndGoldbergRadzik(WeightedTestBase):
         pytest.raises(
             nx.NetworkXUnbounded, nx.bellman_ford_predecessor_and_distance, G, 1
         )
-        pytest.raises(nx.NetworkXUnbounded, nx.goldberg_radzik, G, 1)
+        pytest.raises(
+            nx.NetworkXUnbounded, nx.goldberg_radzik, G, 1
+        )
 
     def test_zero_cycle(self):
         G = nx.cycle_graph(5, create_using=nx.DiGraph())
