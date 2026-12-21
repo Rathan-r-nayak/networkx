@@ -210,14 +210,16 @@ class TestGeneratorInverseLine:
         # Diamond + 2 edges (+ "roof")
         G = nx.diamond_graph()
         G.add_edges_from([(4, 0), (5, 3)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
         G.add_edge(4, 5)
         pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
 
         # Diamond + 2 connected edges
         G = nx.diamond_graph()
         G.add_edges_from([(4, 0), (4, 3)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
         # Diamond + K3 + one edge (+ 2*K3)
         G = nx.diamond_graph()
