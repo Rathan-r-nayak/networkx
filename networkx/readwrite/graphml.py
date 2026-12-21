@@ -835,16 +835,16 @@ class GraphMLWriterLxml(GraphMLWriter):
                 for k, v in d.items():
                     self.attribute_types[(str(k), "edge")].add(type(v))
             for u, v, ekey, d in G.edges(keys=True, data=True):
-                for k, v in d.items():
-                    T = self.get_xml_type(self.attr_type(k, "edge", v))
+                for k, edge_v in d.items():
+                    T = self.get_xml_type(self.attr_type(k, "edge", edge_v))
                     self.get_key(str(k), T, "edge", edge_default.get(k))
         else:
             for u, v, d in G.edges(data=True):
                 for k, v in d.items():
                     self.attribute_types[(str(k), "edge")].add(type(v))
             for u, v, d in G.edges(data=True):
-                for k, v in d.items():
-                    T = self.get_xml_type(self.attr_type(k, "edge", v))
+                for k, edge_v in d.items():
+                    T = self.get_xml_type(self.attr_type(k, "edge", edge_v))
                     self.get_key(str(k), T, "edge", edge_default.get(k))
 
         # Now add attribute keys to the xml file
