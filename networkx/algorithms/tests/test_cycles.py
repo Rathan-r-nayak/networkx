@@ -856,8 +856,11 @@ class TestFindCycle:
 
         G = nx.DiGraph()
         G.add_edges_from([(1, 2), (2, 0), (3, 1), (3, 2)])
-        pytest.raises(nx.NetworkXNoCycle, nx.find_cycle, G, source=0)
-        pytest.raises(nx.NetworkXNoCycle, nx.find_cycle, G)
+        with pytest.raises(nx.NetworkXNoCycle):
+        	nx.find_cycle(G, source=0)
+        
+        with pytest.raises(nx.NetworkXNoCycle):
+        	nx.find_cycle(G)
 
 
 def assert_basis_equal(a, b):
