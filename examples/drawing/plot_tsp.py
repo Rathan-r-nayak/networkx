@@ -29,7 +29,6 @@ H = G.copy()
 for i in range(len(pos)):
     for j in range(i + 1, len(pos)):
         dist = math.hypot(pos[i][0] - pos[j][0], pos[i][1] - pos[j][1])
-        dist = dist
         G.add_edge(i, j, weight=dist)
 
 cycle = nx_app.christofides(G, weight="weight")
