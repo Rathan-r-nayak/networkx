@@ -217,8 +217,10 @@ class TestSimulatedAnnealingTSP(TestBase):
         pytest.raises(nx.NetworkXError, self.tsp, self.UG, "weight")
 
     def test_not_complete_graph(self):
-        pytest.raises(nx.NetworkXError, self.tsp, self.incompleteUG, "greedy", source=0)
-        pytest.raises(nx.NetworkXError, self.tsp, self.incompleteDG, "greedy", source=0)
+        with pytest.raises(nx.NetworkXError):
+            self.tsp(self.incompleteUG, "greedy", source=0)
+        with pytest.raises(nx.NetworkXError):
+            self.tsp(self.incompleteDG, "greedy", source=0)
 
     def test_ignore_selfloops(self):
         G = nx.complete_graph(5)
