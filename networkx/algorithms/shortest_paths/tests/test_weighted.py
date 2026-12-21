@@ -154,8 +154,10 @@ class TestWeightedPath(WeightedTestBase):
         assert nx.dijkstra_path_length(self.G, "s", "v") == 2
 
         # NetworkXError: node s not reachable from moon
-        pytest.raises(nx.NetworkXNoPath, nx.dijkstra_path, self.G, "s", "moon")
-        pytest.raises(nx.NetworkXNoPath, nx.dijkstra_path_length, self.G, "s", "moon")
+        with pytest.raises(nx.NetworkXNoPath):
+            nx.dijkstra_path(self.G, "s", "moon")
+        with pytest.raises(nx.NetworkXNoPath):
+            nx.dijkstra_path_length(self.G, "s", "moon")
 
         validate_path(self.cycle, 0, 3, 3, nx.dijkstra_path(self.cycle, 0, 3))
         validate_path(self.cycle, 0, 4, 3, nx.dijkstra_path(self.cycle, 0, 4))
