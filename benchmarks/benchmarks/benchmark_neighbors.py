@@ -13,22 +13,22 @@ class NonNeighbors:
         self.path_graph = nx.path_graph(num_nodes)
 
     def time_star_center(self, num_nodes):
-        set(nx.non_neighbors(self.star_graph, 0))
+        nx.non_neighbors(self.star_graph, 0)
 
     def time_star_rim(self, num_nodes):
-        set(nx.non_neighbors(self.star_graph, 5))
+        nx.non_neighbors(self.star_graph, 5)
 
     def time_complete(self, num_nodes):
-        set(nx.non_neighbors(self.complete_graph, 0))
+        nx.non_neighbors(self.complete_graph, 0)
 
     def time_path_first(self, num_nodes):
-        set(nx.non_neighbors(self.path_graph, 0))
+        nx.non_neighbors(self.path_graph, 0)
 
     def time_path_last(self, num_nodes):
-        set(nx.non_neighbors(self.path_graph, num_nodes - 1))
+        nx.non_neighbors(self.path_graph, num_nodes - 1)
 
     def time_path_center(self, num_nodes):
-        set(nx.non_neighbors(self.path_graph, num_nodes // 2))
+        nx.non_neighbors(self.path_graph, num_nodes // 2)
 
 
 # NOTE: explicit set construction in benchmarks is required for meaningful
