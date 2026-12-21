@@ -15,9 +15,12 @@ def test_raises_on_directed_and_multigraphs(graph_constructor):
 def test_exceptions():
     test = Graph()
     test.add_node("a")
-    pytest.raises(NetworkXError, asyn_fluidc, test, "hi")
-    pytest.raises(NetworkXError, asyn_fluidc, test, -1)
-    pytest.raises(NetworkXError, asyn_fluidc, test, 3)
+    with pytest.raises(NetworkXError):
+        asyn_fluidc(test, "hi")
+        with pytest.raises(NetworkXError):
+            asyn_fluidc(test, -1)
+        with pytest.raises(NetworkXError):
+            asyn_fluidc(test, 3)
     with pytest.raises(ValueError, match="must be greater than 0"):
         asyn_fluidc(test, 1, max_iter=0)
     test.add_node("b")
