@@ -28,7 +28,7 @@ json.dump(d, open("force/force.json", "w"))
 print("Wrote node-link JSON data to force/force.json")
 
 # Serve the file over http to allow for cross origin requests
-app = flask.Flask(__name__, static_folder="force")
+app = flask.Flask(__name__, static_folder='force', secure=True)
 
 
 @app.route("/")
