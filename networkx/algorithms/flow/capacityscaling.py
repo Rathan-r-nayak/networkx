@@ -25,9 +25,9 @@ def _detect_unboundedness(R):
         for v, e in R[u].items():
             # Compute the minimum weight of infinite-capacity (u, v) edges.
             w = f_inf
-            for k, e in e.items():
-                if e["capacity"] == inf:
-                    w = min(w, e["weight"])
+            for _, edge_data in e.items():
+                if edge_data["capacity"] == inf:
+                    w = min(w, edge_data["weight"])
             if w != f_inf:
                 G.add_edge(u, v, weight=w)
 
