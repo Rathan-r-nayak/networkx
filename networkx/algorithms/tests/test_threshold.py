@@ -158,7 +158,8 @@ class TestGeneratorThreshold:
             "d",
             "d",
         ]
-        pytest.raises(ValueError, nxt.random_threshold_sequence, 10, 1.5)
+        with pytest.raises(ValueError):
+            nxt.random_threshold_sequence(10, 1.5)
 
     def test_right_d_threshold_sequence(self):
         assert nxt.right_d_threshold_sequence(3, 2) == ["d", "i", "d"]
