@@ -123,7 +123,8 @@ class TestGenericPath:
             self.neg_weights, 0, 3, weight="weight", method="bellman-ford"
         ) == [0, 2, 3]
         # confirm bad method rejection
-        pytest.raises(ValueError, nx.shortest_path, self.cycle, method="SPAM")
+        with pytest.raises(ValueError):
+            nx.shortest_path(self.cycle, method="SPAM")
         # confirm absent source rejection
         pytest.raises(nx.NodeNotFound, nx.shortest_path, self.cycle, 8)
 
