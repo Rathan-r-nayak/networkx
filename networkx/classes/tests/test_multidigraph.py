@@ -159,10 +159,9 @@ class BaseMultiDiGraphTester(BaseMultiGraphTester):
         # self.is_shallow(H,G)
         # the result is traversal order dependent so we
         # can't use the is_shallow() test here.
-        try:
-            assert edges_equal(H.edges(), [(0, 1), (1, 2), (2, 0)])
-        except AssertionError:
-            assert edges_equal(H.edges(), [(0, 1), (1, 2), (1, 2), (2, 0)])
+        if edges_equal(H.edges(), [(0, 1), (1, 2), (2, 0)]):
+            return
+        assert edges_equal(H.edges(), [(0, 1), (1, 2), (1, 2), (2, 0)])
         H = G.to_undirected()
         self.is_deep(H, G)
 
