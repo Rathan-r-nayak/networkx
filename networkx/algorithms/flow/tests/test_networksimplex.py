@@ -370,7 +370,8 @@ def test_negative_selfloops():
     """
     G = nx.DiGraph()
     G.add_edge(1, 1, weight=-1)
-    pytest.raises(nx.NetworkXUnbounded, nx.network_simplex, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.network_simplex(G)
 
     G[1][1]["capacity"] = 2
     flowCost, H = nx.network_simplex(G)
