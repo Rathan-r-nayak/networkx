@@ -158,7 +158,7 @@ def _pagerank_python(
     else:
         s = sum(dangling.values())
         dangling_weights = {k: v / s for k, v in dangling.items()}
-    dangling_nodes = [n for n in W if W.out_degree(n, weight=weight) == 0.0]
+    dangling_nodes = [n for n in W if W.out_degree(n, weight=weight) < 1e-9]
 
     # power iteration: make up to max_iter iterations
     for _ in range(max_iter):
