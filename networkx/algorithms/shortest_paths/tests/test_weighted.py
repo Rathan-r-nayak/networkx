@@ -632,7 +632,8 @@ class TestBellmanFordAndGoldbergRadzik(WeightedTestBase):
 
     def test_find_negative_cycle_no_cycle(self):
         G = nx.path_graph(5, create_using=nx.DiGraph())
-        pytest.raises(nx.NetworkXError, nx.find_negative_cycle, G, 3)
+        with pytest.raises(nx.NetworkXError):
+            nx.find_negative_cycle(G, 3)
 
     def test_find_negative_cycle_single_edge(self):
         G = nx.Graph()
