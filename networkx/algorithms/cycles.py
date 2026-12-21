@@ -468,7 +468,7 @@ def _bounded_cycle_search(G, path, length_bound):
                     bl, u = relax_stack.pop()
                     if lock.get(u, length_bound) < length_bound - bl + 1:
                         lock[u] = length_bound - bl + 1
-                        relax_stack.extend((bl + 1, w) for w in B[u].difference(path))
+                        relax_stack.extend((bl + 1, neighbor_w) for neighbor_w in B[u].difference(path))
             else:
                 for w in G[v]:
                     B[w].add(v)
