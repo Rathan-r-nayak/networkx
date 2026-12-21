@@ -1494,7 +1494,7 @@ def threshold_accepting_tsp(
             raise nx.NetworkXError("G must be a complete graph.")
 
         if G.number_of_nodes() == 2:
-            neighbor = list(G.neighbors(source))[0]
+            neighbor = next(iter(G.neighbors(source)))
             return [source, neighbor, source]
 
     # Find the cost of initial solution
