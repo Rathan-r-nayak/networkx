@@ -194,7 +194,8 @@ class TestGeneratorInverseLine:
 
         # wheel graph with 6 nodes
         wheel = nx.wheel_graph(6)
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, wheel)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(wheel)
 
         # K5 with one edge remove
         K5m = nx.complete_graph(5)
