@@ -112,11 +112,11 @@ class TestTreeLCA:
         assert len(some_pairs) == 2
 
     def test_tree_all_pairs_lca_nonexisting_pairs_exception(self):
-        lca = tree_all_pairs_lca(self.DG, 0, [(-1, -1)])
-        pytest.raises(nx.NodeNotFound, list, lca)
+        with pytest.raises(nx.NodeNotFound):
+            list(tree_all_pairs_lca(self.DG, 0, [(-1, -1)]))
         # check if node is None
-        lca = tree_all_pairs_lca(self.DG, None, [(-1, -1)])
-        pytest.raises(nx.NodeNotFound, list, lca)
+        with pytest.raises(nx.NodeNotFound):
+            list(tree_all_pairs_lca(self.DG, None, [(-1, -1)]))
 
     def test_tree_all_pairs_lca_routine_bails_on_DAGs(self):
         G = nx.DiGraph([(3, 4), (5, 4)])
