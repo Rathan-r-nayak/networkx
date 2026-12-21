@@ -564,7 +564,7 @@ class GraphMLWriter(GraphML):
                 else:
                     return int
             else:
-                return list(types)[0]
+                return next(iter(types))
         else:
             return type(value)
 
