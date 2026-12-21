@@ -212,24 +212,31 @@ class TestGeneratorInverseLine:
         G.add_edges_from([(4, 0), (5, 3)])
         pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
         G.add_edge(4, 5)
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
         # Diamond + 2 connected edges
         G = nx.diamond_graph()
         G.add_edges_from([(4, 0), (4, 3)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
         # Diamond + K3 + one edge (+ 2*K3)
         G = nx.diamond_graph()
         G.add_edges_from([(4, 0), (4, 1), (4, 2), (5, 3)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
+        
+        # Diamond + K3 + two edges (+ 2*K3)
         G.add_edges_from([(5, 1), (5, 2)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
         # 4 triangles
         G = nx.diamond_graph()
         G.add_edges_from([(4, 0), (4, 1), (5, 2), (5, 3)])
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, G)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(G)
 
     def test_wrong_graph_type(self):
         G = nx.DiGraph()
