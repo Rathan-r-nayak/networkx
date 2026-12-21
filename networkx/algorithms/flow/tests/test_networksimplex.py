@@ -352,7 +352,8 @@ def test_infinite_capacity_neg_digon():
     ]
     G = nx.DiGraph(edges)
     G.add_nodes_from(nodes)
-    pytest.raises(nx.NetworkXUnbounded, nx.network_simplex, G)
+    with pytest.raises(nx.NetworkXUnbounded):
+        nx.network_simplex(G)
 
 
 def test_multidigraph():
