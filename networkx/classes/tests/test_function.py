@@ -1028,7 +1028,8 @@ def test_pathweight():
         graph.add_edges_from(edges)
         assert nx.path_weight(graph, valid_path, "cost") == 4
         assert nx.path_weight(graph, valid_path, "dist") == 6
-        pytest.raises(nx.NetworkXNoPath, nx.path_weight, graph, invalid_path, "cost")
+        with pytest.raises(nx.NetworkXNoPath):
+            nx.path_weight(graph, invalid_path, "cost")
 
 
 @pytest.mark.parametrize(
