@@ -95,14 +95,17 @@ class TestConvertScipy:
         GA = nx.Graph(A)
         assert nx.is_isomorphic(GA, P3)
 
-        pytest.raises(nx.NetworkXError, nx.to_scipy_sparse_array, P3, nodelist=[])
+        with pytest.raises(nx.NetworkXError):
+        	nx.to_scipy_sparse_array(P3, nodelist=[])
         # Test nodelist duplicates.
         long_nl = nodelist + [0]
-        pytest.raises(nx.NetworkXError, nx.to_scipy_sparse_array, P3, nodelist=long_nl)
+        with pytest.raises(nx.NetworkXError):
+        	nx.to_scipy_sparse_array(P3, nodelist=long_nl)
 
         # Test nodelist contains non-nodes
         non_nl = [-1, 0, 1, 2]
-        pytest.raises(nx.NetworkXError, nx.to_scipy_sparse_array, P3, nodelist=non_nl)
+        with pytest.raises(nx.NetworkXError):
+        	nx.to_scipy_sparse_array(P3, nodelist=non_nl)
 
     def test_weight_keyword(self):
         WP4 = nx.Graph()
