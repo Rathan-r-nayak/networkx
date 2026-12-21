@@ -408,12 +408,17 @@ def test_bone_shaped():
 
 
 def test_graphs_type_exceptions():
-    G = nx.Graph()
-    pytest.raises(nx.NetworkXNotImplemented, nx.network_simplex, G)
-    G = nx.MultiGraph()
-    pytest.raises(nx.NetworkXNotImplemented, nx.network_simplex, G)
-    G = nx.DiGraph()
-    pytest.raises(nx.NetworkXError, nx.network_simplex, G)
+    with pytest.raises(nx.NetworkXNotImplemented):
+        G = nx.Graph()
+        nx.network_simplex(G)
+
+    with pytest.raises(nx.NetworkXNotImplemented):
+        G = nx.MultiGraph()
+        nx.network_simplex(G)
+
+    with pytest.raises(nx.NetworkXError):
+        G = nx.DiGraph()
+        nx.network_simplex(G)
 
 
 @pytest.fixture()
