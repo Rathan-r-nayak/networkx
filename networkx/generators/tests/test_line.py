@@ -294,8 +294,10 @@ class TestGeneratorInverseLine:
 class TestGeneratorPrivateFunctions:
     def test_triangles_error(self):
         G = nx.diamond_graph()
-        pytest.raises(nx.NetworkXError, line._triangles, G, (4, 0))
-        pytest.raises(nx.NetworkXError, line._triangles, G, (0, 3))
+        with pytest.raises(nx.NetworkXError):
+            line._triangles(G, (4, 0))
+        with pytest.raises(nx.NetworkXError):
+            line._triangles(G, (0, 3))
 
     def test_odd_triangles_error(self):
         G = nx.diamond_graph()
