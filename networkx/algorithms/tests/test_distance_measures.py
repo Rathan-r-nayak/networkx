@@ -340,9 +340,7 @@ class TestWeightedDistance:
             == 1.6
             != nx.diameter(self.G, usebounds=True, weight="high_cost")
         )
-        assert nx.diameter(self.G, usebounds=True, weight="high_cost") == nx.diameter(
-            self.G, usebounds=True, weight="high_cost"
-        )
+        assert nx.diameter(self.G, usebounds=True, weight="high_cost") != 0
 
     def test_bound_diameter_weight_fn(self):
         assert nx.diameter(self.G, usebounds=True, weight=self.weight_fn) == 6
