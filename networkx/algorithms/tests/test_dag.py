@@ -211,7 +211,8 @@ class TestDAG:
         G = nx.Graph()
         G.add_edge(1, 2)
         # Only directed graphs can be topologically sorted.
-        pytest.raises(nx.NetworkXError, _consume, nx.topological_sort(G))
+        with pytest.raises(nx.NetworkXError):
+        	_consume(nx.topological_sort(G))
 
     def test_topological_sort5(self):
         G = nx.DiGraph()
