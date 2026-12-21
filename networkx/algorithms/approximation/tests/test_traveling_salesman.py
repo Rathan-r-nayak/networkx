@@ -1056,4 +1056,5 @@ def test_directed_tsp_impossible():
     G = nx.DiGraph()
     G.add_weighted_edges_from(edges)
 
-    pytest.raises(nx.NetworkXError, nx_app.traveling_salesman_problem, G)
+    with pytest.raises(nx.NetworkXError):
+        nx_app.traveling_salesman_problem(G)
