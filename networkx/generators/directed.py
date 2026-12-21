@@ -7,6 +7,8 @@ scale-free graphs.
 import numbers
 from collections import Counter
 
+import itertools
+
 import networkx as nx
 from networkx.generators.classic import empty_graph
 from networkx.utils import (
@@ -282,8 +284,8 @@ def scale_free_graph(
         raise ValueError("delta_out must be >= 0.")
 
     # pre-populate degree states
-    vs = sum((count * [idx] for idx, count in G.out_degree()), [])
-    ws = sum((count * [idx] for idx, count in G.in_degree()), [])
+    vs = list(itertools.chain.from_iterable(count * [idx] for idx, count in G.out_degree()))
+    ws = list(itertools.chain.from_iterable(count * [idx] for idx, count in G.in_degree()))
 
     # pre-populate node state
     node_list = list(G.nodes())
