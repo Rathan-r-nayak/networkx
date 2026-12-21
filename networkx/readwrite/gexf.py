@@ -280,13 +280,13 @@ def read_gexf(path, node_type=None, relabel=False, version="1.2draft"):
 class GEXF:
     versions = {
         "1.1draft": {
-            "NS_GEXF": "http://www.gexf.net/1.1draft",
-            "NS_VIZ": "http://www.gexf.net/1.1draft/viz",
+            "NS_GEXF": "https://www.gexf.net/1.1draft",
+            "NS_VIZ": "https://www.gexf.net/1.1draft/viz",
             "NS_XSI": "http://www.w3.org/2001/XMLSchema-instance",
             "SCHEMALOCATION": " ".join(
                 [
-                    "http://www.gexf.net/1.1draft",
-                    "http://www.gexf.net/1.1draft/gexf.xsd",
+                    "https://www.gexf.net/1.1draft",
+                    "https://www.gexf.net/1.1draft/gexf.xsd",
                 ]
             ),
             "VERSION": "1.1",
