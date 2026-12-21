@@ -488,7 +488,8 @@ class TestLayout:
         Checks input parameters correctly raises errors. For example,  `a` should be larger than 1
         """
         G = self.Gs
-        pytest.raises(ValueError, nx.arf_layout, G=G, a=-1)
+        with pytest.raises(ValueError):
+            nx.arf_layout(G=G, a=-1)
 
     def test_smoke_seed_input(self):
         G = self.Gs
