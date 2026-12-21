@@ -294,7 +294,8 @@ class TestDAGLCA:
         pytest.raises(nx.NetworkXPointlessConcept, all_pairs_lca, nx.DiGraph())
 
     def test_all_pairs_lca_non_dags(self):
-        pytest.raises(nx.NetworkXError, all_pairs_lca, nx.DiGraph([(3, 4), (4, 3)]))
+        with pytest.raises(nx.NetworkXError):
+            all_pairs_lca(nx.DiGraph([(3, 4), (4, 3)]))
 
     def test_all_pairs_lca_nonempty_graph_without_lca(self):
         G = nx.DiGraph()
