@@ -1,10 +1,12 @@
 """Priority queue class with updatable priorities."""
 
+from functools import total_ordering
 import heapq
 
 __all__ = ["MappedQueue"]
 
 
+@total_ordering
 class _HeapElement:
     """This proxy class separates the heap element from its priority.
 
