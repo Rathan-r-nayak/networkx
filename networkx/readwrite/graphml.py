@@ -428,8 +428,8 @@ class GraphML:
     NS_Y = "http://www.yworks.com/xml/graphml"
     SCHEMALOCATION = " ".join(
         [
-            "http://graphml.graphdrawing.org/xmlns",
-            "http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd",
+            "https://graphml.graphdrawing.org/xmlns",
+            "https://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd",
         ]
     )
 
