@@ -683,13 +683,15 @@ class LRPlanarity:
 
         # side of e is side of a highest return edge
         if self.lowpt[e] < self.height[u]:  # e has return edge
-            hl = top_of_stack(self.S).left.high
-            hr = top_of_stack(self.S).right.high
+            s = top_of_stack(self.S)
+            if s is not None:
+                hl = s.left.high
+                hr = s.right.high
 
-            if hl is not None and (hr is None or self.lowpt[hl] > self.lowpt[hr]):
-                self.ref[e] = hl
-            else:
-                self.ref[e] = hr
+                if hl is not None and (hr is None or self.lowpt[hl] > self.lowpt[hr]):
+                    self.ref[e] = hl
+                else:
+                    self.ref[e] = hr
 
     def dfs_embedding(self, v):
         """Completes the embedding."""
