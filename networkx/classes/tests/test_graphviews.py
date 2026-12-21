@@ -80,8 +80,9 @@ class TestMultiReverseView:
         assert sorted(self.rv.edges) == expected
 
     def test_exceptions(self):
-        MG = nx.MultiGraph(self.G)
-        pytest.raises(nx.NetworkXNotImplemented, nx.reverse_view, MG)
+        with pytest.raises(nx.NetworkXNotImplemented):
+            MG = nx.MultiGraph(self.G)
+            nx.reverse_view(MG)
 
 
 def test_generic_multitype():
