@@ -7,8 +7,9 @@ import networkx as nx
 
 class TestIsSemiconnected:
     def test_undirected(self):
-        pytest.raises(nx.NetworkXNotImplemented, nx.is_semiconnected, nx.Graph())
-        pytest.raises(nx.NetworkXNotImplemented, nx.is_semiconnected, nx.MultiGraph())
+        with pytest.raises(nx.NetworkXNotImplemented):
+            nx.is_semiconnected(nx.Graph())
+            nx.is_semiconnected(nx.MultiGraph())
 
     def test_empty(self):
         pytest.raises(nx.NetworkXPointlessConcept, nx.is_semiconnected, nx.DiGraph())
