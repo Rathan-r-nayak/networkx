@@ -298,9 +298,10 @@ class TestGeneratorPrivateFunctions:
         pytest.raises(nx.NetworkXError, line._triangles, G, (0, 3))
 
     def test_odd_triangles_error(self):
-        G = nx.diamond_graph()
-        pytest.raises(nx.NetworkXError, line._odd_triangle, G, (0, 1, 4))
-        pytest.raises(nx.NetworkXError, line._odd_triangle, G, (0, 1, 3))
+        with pytest.raises(nx.NetworkXError):
+            line._odd_triangle(nx.diamond_graph(), (0, 1, 4))
+        with pytest.raises(nx.NetworkXError):
+            line._odd_triangle(nx.diamond_graph(), (0, 1, 3))
 
     def test_select_starting_cell_error(self):
         G = nx.diamond_graph()
