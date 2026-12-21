@@ -935,8 +935,8 @@ class argmap:
 
         Returns
         -------
-        sig : argmap.Signature
-            The function signature as an ``argmap.Signature`` object.
+        sig : argmap._Signature
+            The function signature as an ``argmap._Signature`` object.
         wrapped_name : str
             The mangled name used to represent the wrapped function in the code
             being assembled.
@@ -1061,9 +1061,9 @@ class argmap:
 
     @classmethod
     def signature(cls, f):
-        r"""Construct a Signature object describing `f`
+        r"""Construct a _Signature object describing `f`
 
-        Compute a Signature so that we can write a function wrapping f with
+        Compute a _Signature so that we can write a function wrapping f with
         the same signature and call-type.
 
         Parameters
@@ -1073,12 +1073,12 @@ class argmap:
 
         Returns
         -------
-        sig : argmap.Signature
-            The Signature of f
+        sig : argmap._Signature
+            The _Signature of f
 
         Notes
         -----
-        The Signature is a namedtuple with names:
+        The _Signature is a namedtuple with names:
 
             name : a unique version of the name of the decorated function
             signature : the inspect.signature of the decorated function
@@ -1149,10 +1149,10 @@ class argmap:
 
         call_sig = f"return {{}}({', '.join(call_sig)})"
 
-        return cls.Signature(fname, sig, def_sig, call_sig, names, npos, args, kwargs)
+        return cls._Signature(fname, sig, def_sig, call_sig, names, npos, args, kwargs)
 
-    Signature = collections.namedtuple(
-        "Signature",
+    _Signature = collections.namedtuple(
+        "_Signature",
         [
             "name",
             "signature",
