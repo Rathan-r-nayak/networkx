@@ -4,6 +4,8 @@ scale-free graphs.
 
 """
 
+import itertools
+
 import numbers
 from collections import Counter
 
@@ -282,8 +284,8 @@ def scale_free_graph(
         raise ValueError("delta_out must be >= 0.")
 
     # pre-populate degree states
-    vs = sum((count * [idx] for idx, count in G.out_degree()), [])
-    ws = sum((count * [idx] for idx, count in G.in_degree()), [])
+    vs = list(itertools.chain.from_iterable(count * [idx] for idx, count in G.out_degree()))
+    ws = list(itertools.chain.from_iterable(count * [idx] for idx, count in G.in_degree()))
 
     # pre-populate node state
     node_list = list(G.nodes())
