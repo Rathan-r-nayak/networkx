@@ -42,10 +42,10 @@ class CommonNeighbors:
         self.complete_graph = nx.complete_graph(num_nodes)
 
     def time_star_center_rim(self, num_nodes):
-        set(nx.common_neighbors(self.star_graph, 0, num_nodes // 2))
+        _ = nx.common_neighbors(self.star_graph, 0, num_nodes // 2)
 
     def time_star_rim_rim(self, num_nodes):
-        set(nx.common_neighbors(self.star_graph, 4, 5))
+        _ = nx.common_neighbors(self.star_graph, 4, 5)
 
     def time_complete(self, num_nodes):
-        set(nx.common_neighbors(self.complete_graph, 0, num_nodes // 2))
+        _ = nx.common_neighbors(self.complete_graph, 0, num_nodes // 2)
