@@ -380,7 +380,7 @@ class GEXF:
         self.NS_XSI = d["NS_XSI"]
         self.SCHEMALOCATION = d["SCHEMALOCATION"]
         self.VERSION = d["VERSION"]
-        self.version = version
+        self._version = version
 
 
 class GEXFWriter(GEXF):
