@@ -511,12 +511,16 @@ class TestGeneratorClassic:
 
     def test_tadpole_graph_exceptions(self):
         # Raise NetworkXError if m<2
-        pytest.raises(nx.NetworkXError, nx.tadpole_graph, -1, 3)
-        pytest.raises(nx.NetworkXError, nx.tadpole_graph, 0, 3)
-        pytest.raises(nx.NetworkXError, nx.tadpole_graph, 1, 3)
+        with pytest.raises(nx.NetworkXError):
+            nx.tadpole_graph(-1, 3)
+        with pytest.raises(nx.NetworkXError):
+            nx.tadpole_graph(0, 3)
+        with pytest.raises(nx.NetworkXError):
+            nx.tadpole_graph(1, 3)
 
         # Raise NetworkXError if n<0
-        pytest.raises(nx.NetworkXError, nx.tadpole_graph, 5, -2)
+        with pytest.raises(nx.NetworkXError):
+            nx.tadpole_graph(5, -2)
 
         # Raise NetworkXError for digraphs
         with pytest.raises(nx.NetworkXError):
