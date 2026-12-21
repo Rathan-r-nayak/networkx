@@ -199,7 +199,8 @@ class TestGeneratorInverseLine:
         # K5 with one edge remove
         K5m = nx.complete_graph(5)
         K5m.remove_edge(0, 1)
-        pytest.raises(nx.NetworkXError, nx.inverse_line_graph, K5m)
+        with pytest.raises(nx.NetworkXError):
+            nx.inverse_line_graph(K5m)
 
         # graph without any odd triangles (contains claw as induced subgraph)
         G = nx.compose(nx.path_graph(2), nx.complete_bipartite_graph(2, 3))
