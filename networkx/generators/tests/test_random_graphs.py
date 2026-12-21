@@ -129,8 +129,11 @@ class TestGeneratorsRandom:
 
         G = nx.random_regular_graph(10, 20, seed)
 
-        pytest.raises(nx.NetworkXError, nx.random_regular_graph, 3, 21)
-        pytest.raises(nx.NetworkXError, nx.random_regular_graph, 33, 21)
+        with pytest.raises(nx.NetworkXError):
+        	nx.random_regular_graph(3, 21)
+
+        with pytest.raises(nx.NetworkXError):
+        	nx.random_regular_graph(33, 21)
 
         constructor = [(10, 20, 0.8), (20, 40, 0.8)]
         G = nx.random_shell_graph(constructor, seed)
