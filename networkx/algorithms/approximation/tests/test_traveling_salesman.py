@@ -912,7 +912,8 @@ def test_asadpour_disconnected_graph():
     nx.set_edge_attributes(G, 1, "weight")
     G.add_node(5)
 
-    pytest.raises(nx.NetworkXError, nx_app.asadpour_atsp, G)
+    with pytest.raises(nx.NetworkXError):
+        nx_app.asadpour_atsp(G)
 
 
 def test_asadpour_incomplete_graph():
